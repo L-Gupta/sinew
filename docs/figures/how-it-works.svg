@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 344" width="920" height="344" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One grasp trigger moves the orchestrator from IDLE through CAPTURING, PROCESSING, ACKNOWLEDGING and EXECUTING on a worker thread, and every state can drop back to IDLE.">
+  <title>One grasp trigger through the orchestrator's states</title>
+  <desc>A trigger is accepted only in IDLE and starts a worker thread. The worker goes through CAPTURING, PROCESSING, ACKNOWLEDGING and EXECUTING. Each state has an exit back to IDLE: a capture error, no valid plan, a refusal or empty command list, the end of execution or a bridge error, and an abort at any point.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="343" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the worker thread that handles one trigger -->
+  <rect x="24" y="36" width="872" height="124" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="40" y="57" font-size="12" fill="#898781">worker thread, one per trigger (grasp mode)</text>
+
+  <!-- the four working states -->
+  <rect x="44" y="72" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="124" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">CAPTURING</text>
+  <text x="124" y="119" text-anchor="middle" font-size="12" fill="#52514e">one frame as JPEG</text>
+
+  <rect x="268" y="72" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="348" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">PROCESSING</text>
+  <text x="348" y="119" text-anchor="middle" font-size="12" fill="#52514e">ask Claude, validate</text>
+
+  <rect x="492" y="72" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="572" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">ACKNOWLEDGING</text>
+  <text x="572" y="119" text-anchor="middle" font-size="12" fill="#52514e">speak, wait 500 ms</text>
+
+  <rect x="716" y="72" width="160" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="796" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">EXECUTING</text>
+  <text x="796" y="119" text-anchor="middle" font-size="12" fill="#52514e">one POST per command</text>
+
+  <!-- the resting state -->
+  <rect x="24" y="256" width="872" height="56" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="280" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">IDLE</text>
+  <text x="460" y="299" text-anchor="middle" font-size="12" fill="#52514e">the only state that accepts a trigger</text>
+
+  <!-- forward path -->
+  <line x1="204" y1="104" x2="268" y2="104" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="236" y="94" text-anchor="middle" font-size="12" fill="#52514e">frame</text>
+
+  <line x1="428" y1="104" x2="492" y2="104" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="94" text-anchor="middle" font-size="12" fill="#52514e">plan</text>
+
+  <line x1="652" y1="104" x2="716" y2="104" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="684" y="94" text-anchor="middle" font-size="12" fill="#52514e">no abort</text>
+
+  <!-- trigger: IDLE into CAPTURING -->
+  <line x1="102" y1="256" x2="102" y2="136" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="94" y="212" text-anchor="end" font-size="12" fill="#52514e">trigger</text>
+
+  <!-- exits back to IDLE -->
+  <line x1="124" y1="136" x2="124" y2="256" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="134" y="204" font-size="12" fill="#52514e">capture error</text>
+  <text x="134" y="220" font-size="12" fill="#52514e">or abort</text>
+
+  <line x1="348" y1="136" x2="348" y2="256" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="358" y="204" font-size="12" fill="#52514e">no valid plan</text>
+  <text x="358" y="220" font-size="12" fill="#52514e">or abort</text>
+
+  <line x1="572" y1="136" x2="572" y2="256" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="582" y="204" font-size="12" fill="#52514e">refusal, no commands</text>
+  <text x="582" y="220" font-size="12" fill="#52514e">or abort</text>
+
+  <line x1="796" y1="136" x2="796" y2="256" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="806" y="204" font-size="12" fill="#52514e">done, error</text>
+  <text x="806" y="220" font-size="12" fill="#52514e">or abort</text>
+</svg>
