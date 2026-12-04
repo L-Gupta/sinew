@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: microphone audio and webcam frames enter the app process. The orchestrator sends one frame and the spoken intent through the brain to the Claude API, and the returned plan goes by HTTP to the serial bridge, by USB serial to the Arduino firmware, and out to three relays.">
+  <title>Sinew overview: from a spoken request to three relays</title>
+  <desc>Microphone and webcam feed VoiceListener and VisionCapture inside the app process. The orchestrator passes one frame and the intent to the brain, which calls the Claude API and returns a validated plan. The orchestrator POSTs each command to the serial bridge, which writes FINGER commands to the Arduino firmware, which drives pins D2, D3 and D4 into the relays. A dashed path shows the camera on a Raspberry Pi frame server instead.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="419" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the app process -->
+  <rect x="232" y="32" width="416" height="220" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="248" y="53" font-size="12" fill="#898781">one process: python -m app.main</text>
+
+  <!-- column 1: input devices -->
+  <rect x="20" y="64" width="168" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="104" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Microphone</text>
+  <text x="104" y="111" text-anchor="middle" font-size="12" fill="#52514e">16 kHz mono</text>
+
+  <rect x="20" y="176" width="168" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="104" y="204" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Webcam</text>
+  <text x="104" y="223" text-anchor="middle" font-size="12" fill="#52514e">USB</text>
+
+  <!-- column 2: capture -->
+  <rect x="244" y="64" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="328" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">VoiceListener</text>
+  <text x="328" y="111" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">app/voice.py</text>
+
+  <rect x="244" y="176" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="328" y="204" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">VisionCapture</text>
+  <text x="328" y="223" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">app/vision.py</text>
+
+  <rect x="244" y="288" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="328" y="316" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Pi frame server</text>
+  <text x="328" y="335" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">pi/frame_server.py</text>
+
+  <!-- column 3: decide -->
+  <rect x="468" y="64" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="552" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Orchestrator</text>
+  <text x="552" y="111" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">app/orchestrator.py</text>
+
+  <rect x="468" y="176" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="552" y="204" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Brain</text>
+  <text x="552" y="223" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">app/brain.py</text>
+
+  <rect x="468" y="288" width="168" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="552" y="316" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Claude API</text>
+  <text x="552" y="335" text-anchor="middle" font-size="12" fill="#52514e">external</text>
+
+  <!-- column 4: act -->
+  <rect x="732" y="64" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="816" y="92" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Serial bridge</text>
+  <text x="816" y="111" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">hardware/receiver.py</text>
+
+  <rect x="732" y="176" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="816" y="204" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Arduino firmware</text>
+  <text x="816" y="223" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">sinew_ems.ino</text>
+
+  <rect x="732" y="288" width="168" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="816" y="316" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Relays + EMS unit</text>
+  <text x="816" y="335" text-anchor="middle" font-size="12" fill="#52514e">index, middle, pinky</text>
+
+  <!-- inputs into the app -->
+  <line x1="188" y1="96" x2="244" y2="96" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="210" y="86" text-anchor="middle" font-size="12" fill="#52514e">audio</text>
+
+  <line x1="188" y1="208" x2="244" y2="208" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="210" y="198" text-anchor="middle" font-size="12" fill="#52514e">frames</text>
+
+  <!-- capture into the orchestrator -->
+  <line x1="412" y1="80" x2="468" y2="80" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="440" y="70" text-anchor="middle" font-size="12" fill="#52514e">intent</text>
+
+  <polyline points="412,208 440,208 440,112 468,112" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="432" y="157" text-anchor="end" font-size="12" fill="#52514e">JPEG</text>
+
+  <!-- orchestrator and brain -->
+  <line x1="541" y1="176" x2="541" y2="128" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="533" y="157" text-anchor="end" font-size="12" fill="#52514e">plan</text>
+  <line x1="563" y1="128" x2="563" y2="176" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="571" y="157" font-size="12" fill="#52514e">frame, text</text>
+
+  <!-- brain and the Claude API -->
+  <line x1="541" y1="288" x2="541" y2="240" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="533" y="275" text-anchor="end" font-size="12" fill="#52514e">JSON</text>
+  <line x1="563" y1="240" x2="563" y2="288" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="571" y="275" font-size="12" fill="#52514e">image, text</text>
+
+  <!-- orchestrator to the bridge -->
+  <line x1="636" y1="96" x2="732" y2="96" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="690" y="86" text-anchor="middle" font-size="12" fill="#52514e">HTTP POST</text>
+  <text x="690" y="114" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">/stimulate</text>
+
+  <!-- bridge and firmware over USB serial -->
+  <line x1="805" y1="128" x2="805" y2="176" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="797" y="157" text-anchor="end" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">FINGER:INDEX:ON</text>
+  <line x1="827" y1="176" x2="827" y2="128" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="835" y="157" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">OK</text>
+
+  <!-- firmware to the relays -->
+  <line x1="816" y1="240" x2="816" y2="288" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="808" y="269" text-anchor="end" font-size="12" fill="#52514e">pins D2 D3 D4</text>
+
+  <!-- optional path: camera on the Raspberry Pi -->
+  <polyline points="104,240 104,320 244,320" fill="none" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="174" y="310" text-anchor="middle" font-size="12" fill="#52514e">frames</text>
+  <line x1="328" y1="240" x2="328" y2="288" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="320" y="275" text-anchor="end" font-size="12" fill="#52514e">polls /frame</text>
+
+  <!-- legend -->
+  <rect x="20" y="378" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="42" y="390" font-size="12" fill="#52514e">code in this repo</text>
+  <rect x="168" y="378" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="190" y="390" font-size="12" fill="#52514e">external service</text>
+  <line x1="312" y1="385" x2="352" y2="385" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="362" y="390" font-size="12" fill="#52514e">optional: camera on a Raspberry Pi instead of the laptop</text>
+</svg>
