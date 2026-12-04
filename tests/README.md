@@ -29,3 +29,17 @@ See `tests/fixtures/TODO.md` for what real photos to take and how.
 
 Replace the placeholders before running `test_brain.py` for meaningful results.
 The prompt iteration loop is pointless against solid-color images.
+
+## Intent detector and session logger unit tests
+
+    python -m pytest tests/test_intent_detector.py tests/test_session_logger.py
+
+Pure unit tests with no network, hardware or API key. They cover:
+- each `IntentDetector` blocking rule (None, refusal, `fingers_closing`, empty commands, the confidence threshold) and
+  the order the rules are checked in;
+- `SessionLogger` metrics against hand-computed values, the JSON written to `tmp_path`, and session reset.
+
+One strict `xfail` pins a bug: session ids have one-second resolution, so two sessions started in the same second
+overwrite each other's report.
+
+`app/vision.py` still has no dedicated tests.
